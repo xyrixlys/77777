@@ -1,0 +1,1205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Gaegu:wght@400;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --paper:#fbf5e9;
+ --ink:#43332c;
+ --pink:#b4475f;
+ --tape:#e8d3a3;
+}
+
+body{
+ font-family:Gaegu,cursive;
+ color:var(--ink);
+ background:
+ radial-gradient(ellipse at 20% 30%,#fff3d0 0%,transparent 40%),
+ radial-gradient(ellipse at 80% 70%,#a77c59 0%,transparent 45%),
+ #c9a77f;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:30;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+section{
+ width:min(94%,680px);
+ min-height:0;
+ margin:38px auto;
+ padding:55px 22px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ gap:17px;
+ position:relative;
+ background:
+ linear-gradient(110deg,#ffffff30,transparent 35%,#a77c5910),
+ repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 4px),
+ var(--paper);
+ box-shadow:
+ 0 3px 5px #43271830,
+ 0 15px 30px #43271840,
+ inset 0 0 35px #b18b5a18;
+ border:1px solid #e4d5bd;
+}
+
+section:not(#enter):after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #bca88b50;
+ pointer-events:none;
+}
+
+h1{
+ font:700 clamp(3rem,11vw,4.6rem)/1 Caveat,cursive;
+ color:var(--pink);
+}
+
+h2{
+ font:700 1.8rem Caveat,cursive;
+}
+
+p{font-size:1.3rem;line-height:1.5}
+
+button{
+ font:700 1.3rem Gaegu,cursive;
+ cursor:pointer;
+ border:0;
+ background:none;
+ color:inherit;
+ touch-action:manipulation;
+}
+
+.btn{
+ background:var(--pink);
+ color:white;
+ padding:12px 30px;
+ border-radius:5px;
+ box-shadow:3px 5px 0 #663341;
+ transform:rotate(-1deg);
+}
+
+.btn:active{
+ transform:translateY(3px) rotate(-1deg);
+ box-shadow:1px 2px 0 #663341;
+}
+
+[hidden]{display:none!important}
+
+/* INTRO */
+
+#enter{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ width:100%;
+ min-height:100vh;
+ margin:0;
+ background:#f8e3e4;
+ border:0;
+ box-shadow:none;
+ transition:opacity .7s,visibility .7s;
+}
+
+#enter.gone{
+ opacity:0;
+ visibility:hidden;
+}
+
+.big{font-size:90px}
+
+/* MUSIC */
+
+#musicBtn{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:40;
+ width:46px;
+ height:46px;
+ border-radius:50%;
+ background:#fff8ed;
+ color:var(--pink);
+ box-shadow:0 4px 12px #0003;
+}
+
+/* SCRAPBOOK SECTIONS */
+
+section:before{
+ content:"";
+ position:absolute;
+ top:-12px;
+ left:calc(50% - 50px);
+ width:100px;
+ height:26px;
+ background:#e8d3a3d9;
+ transform:rotate(-3deg);
+ box-shadow:0 2px 4px #0002;
+ z-index:2;
+}
+
+#enter:before{display:none}
+
+.card{
+ width:100%;
+ max-width:600px;
+ padding:35px 25px;
+ text-align:left;
+ color:#43332c;
+ font-size:1.3rem;
+ line-height:1.6;
+ position:relative;
+ transform:rotate(-.5deg);
+ background:
+ repeating-linear-gradient(
+  transparent 0 31px,
+  #7fa8c933 31px 32px
+ ),
+ #fffdf6;
+ border:1px solid #e8dfce;
+ box-shadow:
+ 2px 5px 8px #0002,
+ 8px 15px 25px #0002,
+ inset 0 0 20px #c5a77c20;
+ animation:unfold .7s ease;
+}
+
+.card p{margin-bottom:15px}
+
+.sign{
+ text-align:right;
+ font:700 1.7rem Caveat,cursive;
+ color:var(--pink);
+}
+
+@keyframes unfold{
+ from{opacity:0;transform:rotateX(-25deg) translateY(15px)}
+ to{opacity:1;transform:rotate(-.5deg) translateY(0)}
+}
+
+/* GIFT BOX - STABLE VERSION */
+
+.gift-area{
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:20px;
+ padding:25px 0;
+}
+
+.gift{
+ width:190px;
+ height:175px;
+ position:relative;
+ cursor:pointer;
+ user-select:none;
+}
+
+.gift-base{
+ position:absolute;
+ bottom:0;
+ left:15px;
+ width:160px;
+ height:115px;
+ border-radius:5px 5px 12px 12px;
+ background:
+ linear-gradient(90deg,#8e3045,#bd5066 35%,#9f354e);
+ box-shadow:
+ inset -12px 0 15px #64203255,
+ inset 8px 0 12px #ffffff25,
+ 0 15px 20px #43271845;
+}
+
+.gift-base:before{
+ content:"";
+ position:absolute;
+ left:65px;
+ top:0;
+ width:30px;
+ height:100%;
+ background:linear-gradient(90deg,#e9c77d,#fff0bb,#d8ae61);
+}
+
+.gift-base:after{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:0;
+ height:12px;
+ background:#d87882;
+ border-radius:5px;
+}
+
+.gift-lid{
+ position:absolute;
+ left:5px;
+ top:35px;
+ width:180px;
+ height:38px;
+ border-radius:5px;
+ z-index:3;
+ background:linear-gradient(#d36a7c,#a83b52);
+ box-shadow:
+ inset 0 5px 8px #ffffff35,
+ 0 7px 12px #43271855;
+ transition:transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid:before{
+ content:"";
+ position:absolute;
+ left:74px;
+ top:0;
+ width:32px;
+ height:38px;
+ background:linear-gradient(90deg,#e9c77d,#fff0bb,#d8ae61);
+}
+
+.gift-bow{
+ position:absolute;
+ top:-38px;
+ left:66px;
+ width:48px;
+ height:40px;
+ z-index:4;
+}
+
+.gift-bow:before,
+.gift-bow:after{
+ content:"";
+ position:absolute;
+ top:0;
+ width:30px;
+ height:24px;
+ border:7px solid #f6dca0;
+ border-radius:50% 50% 10% 50%;
+ box-shadow:inset 0 0 5px #a77c42;
+}
+
+.gift-bow:before{
+ left:-12px;
+ transform:rotate(25deg);
+}
+
+.gift-bow:after{
+ right:-12px;
+ transform:rotate(-25deg);
+}
+
+.gift.open .gift-lid{
+ transform:translate(30px,-100px) rotate(18deg);
+}
+
+.gift.open .gift-bow{
+ transform:translate(30px,-100px) rotate(18deg);
+}
+
+.gift-hint{
+ font-size:1.3rem;
+ color:#775348;
+}
+
+/* NEW YEAR */
+
+#newyear{
+ background:
+ linear-gradient(#27304f,#17152d);
+ color:#fff8ed;
+ padding-top:100px;
+ padding-bottom:100px;
+}
+
+#newyear h1{color:#ffd9a8}
+
+.f1{
+ display:flex;
+ gap:10px;
+ background:#111018;
+ padding:14px;
+ border-radius:12px;
+ box-shadow:0 8px 0 #0006;
+}
+
+.f1 span{
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:#302c32;
+}
+
+.f1 span.on{
+ background:radial-gradient(circle at 35% 30%,#ffb0a8,#f01e1e 55%);
+ box-shadow:0 0 20px #f22;
+}
+
+.time{
+ font:600 1.7rem Fredoka,sans-serif;
+ background:#fff8ed;
+ color:#43332c;
+ padding:8px 20px;
+ transform:rotate(-1deg);
+ box-shadow:0 5px 10px #0004;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+}
+
+/* CAKE */
+
+.cake{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+}
+
+.candles{display:flex;gap:8px}
+
+.candles button{
+ width:30px;
+ height:70px;
+ position:relative;
+}
+
+.candles button:after{
+ content:"";
+ position:absolute;
+ bottom:0;
+ left:10px;
+ width:10px;
+ height:42px;
+ border-radius:3px;
+ background:repeating-linear-gradient(45deg,#fff 0 5px,#f0558c 5px 10px);
+}
+
+.candles button:before{
+ content:"";
+ position:absolute;
+ left:8px;
+ top:2px;
+ width:14px;
+ height:24px;
+ border-radius:50%;
+ background:radial-gradient(at 50% 75%,#fff,#ffd54a 45%,#ff7a18);
+ box-shadow:0 0 18px 5px #ffb83c80;
+ animation:flick .25s infinite alternate;
+}
+
+.candles button.out:before{
+ opacity:0;
+ transform:translateY(-18px);
+ animation:none;
+}
+
+@keyframes flick{
+ to{transform:scale(.88,1.08) rotate(4deg)}
+}
+
+.top,.base{
+ border-radius:50%/18px;
+ background:linear-gradient(90deg,#d9608a,#ffb6cc 35%,#d9608a);
+ box-shadow:inset 0 14px 0 #fff3e8;
+}
+
+.top{width:270px;height:70px;z-index:1}
+.base{width:320px;max-width:90vw;height:80px;margin-top:-18px}
+
+/* PHOTOS */
+
+.photos{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:22px;
+ margin:15px 0;
+}
+
+.pol{
+ position:relative;
+ background:
+ repeating-linear-gradient(0deg,#fff,#fff 2px,#f8f5ef 3px);
+ padding:10px 10px 6px;
+ width:180px;
+ box-shadow:0 8px 16px #0004, inset 0 0 5px #ddd;
+ transform:rotate(-4deg);
+}
+
+.pol:nth-child(even){transform:rotate(3deg)}
+
+.pol img{
+ width:160px;
+ height:180px;
+ object-fit:cover;
+ display:block;
+}
+
+figcaption{
+ font:700 1.5rem Caveat,cursive;
+ padding-top:5px;
+}
+
+/* STICKY NOTES */
+
+.notes{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:20px;
+ max-width:640px;
+}
+
+.sticky{
+ width:165px;
+ min-height:160px;
+ display:grid;
+ place-items:center;
+ padding:22px 14px;
+ position:relative;
+ font-size:1.25rem;
+ line-height:1.3;
+ background:
+ repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 4px),
+ linear-gradient(135deg,#fff5b5,#f5df83);
+ box-shadow:
+ 2px 8px 12px #4a2c1a40,
+ inset 0 0 12px #ffffff45;
+ transform:rotate(-3deg);
+ cursor:grab;
+ touch-action:none;
+ user-select:none;
+}
+
+.sticky:nth-child(even){
+ transform:rotate(3deg);
+ background:linear-gradient(135deg,#ffd8d9,#f4bfc4);
+}
+
+.sticky:nth-child(3n){
+ background:linear-gradient(135deg,#d9e8c6,#b9d2a8);
+}
+
+.sticky:before{
+ content:"";
+ position:absolute;
+ top:-10px;
+ left:calc(50% - 35px);
+ width:70px;
+ height:19px;
+ background:#e8d3a3c9;
+ transform:rotate(-3deg);
+ box-shadow:0 2px 4px #0002;
+}
+
+/* PUPPY */
+
+.puppy{
+ position:fixed;
+ left:10px;
+ bottom:6px;
+ z-index:40;
+ font-size:52px;
+}
+
+.woof{
+ position:fixed;
+ left:14px;
+ bottom:76px;
+ z-index:40;
+ background:#fff;
+ color:#4a2c3d;
+ border-radius:16px;
+ padding:6px 14px;
+ font-size:1.15rem;
+ max-width:220px;
+ box-shadow:0 5px 12px #0002;
+}
+
+footer{
+ text-align:center;
+ padding:30px 20px 110px;
+ font:700 1.8rem Caveat,cursive;
+ color:#fff8ed;
+ text-shadow:0 2px 5px #432718;
+}
+
+
+/* REAL SCRAPBOOK PAPER + ALBUM PAGE TURN */
+body{
+ background:
+  radial-gradient(ellipse at 15% 15%,#ead8b9 0%,transparent 38%),
+  radial-gradient(ellipse at 85% 85%,#9b7656 0%,transparent 42%),
+  repeating-linear-gradient(92deg,#b99470 0 2px,#c6a27d 2px 5px);
+}
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:29;opacity:.18;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#70543b12 3px 4px),
+ repeating-linear-gradient(90deg,transparent 0 5px,#fff3 5px 6px);
+ mix-blend-mode:multiply;
+}
+.album-page{
+ display:none;
+ transform-origin:left center;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+ min-height: min(850px, calc(100vh - 100px));
+ padding:65px 30px 90px;
+ background:
+  radial-gradient(ellipse at 8% 8%,#fff9e7 0%,transparent 45%),
+  repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 4px),
+  linear-gradient(105deg,#fffdf4,#f4e8d2 72%,#e8d8bd);
+ border:1px solid #d6c3a3;
+ box-shadow: 0 4px 8px #38231335, 0 22px 42px #38231355,
+  inset 12px 0 18px #8e6d4a18, inset -5px 0 12px #8e6d4a18;
+}
+.album-page:after{
+ content:"";position:absolute;right:0;top:0;width:38px;height:38px;
+ background:linear-gradient(135deg,#e4d4b7 0 49%,#c6b18f 50%,#fff8e8 52%);
+ clip-path:polygon(0 0,100% 100%,100% 0);filter:drop-shadow(-2px 2px 2px #5c422b55);
+}
+.album-page.active{display:flex;animation:pageIn .72s cubic-bezier(.2,.7,.2,1) both}
+.album-page.turn-next{animation:pageOutNext .48s ease-in both}
+.album-page.turn-prev{animation:pageOutPrev .48s ease-in both}
+@keyframes pageIn{from{opacity:.3;transform:perspective(1400px) rotateY(-72deg);filter:brightness(.7)}to{opacity:1;transform:perspective(1400px) rotateY(0);filter:brightness(1)}}
+@keyframes pageOutNext{to{opacity:.2;transform:perspective(1400px) rotateY(72deg);filter:brightness(.65)}}
+@keyframes pageOutPrev{to{opacity:.2;transform:perspective(1400px) rotateY(-72deg);filter:brightness(.65)}}
+.page-number{position:absolute;top:22px;left:28px;font:700 .75rem Arial,sans-serif;letter-spacing:3px;color:#967b5a;opacity:.85}
+#pageControls{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;align-items:center;gap:15px;padding:10px 16px;border:1px solid #b69b75;border-radius:40px;background:#f8efdfed;box-shadow:0 7px 22px #2b1b1255;backdrop-filter:blur(8px);font:700 14px Arial,sans-serif;color:#604832;white-space:nowrap}
+#pageControls button{font:700 1rem Arial,sans-serif;background:#8c4c5c;color:#fff;border-radius:30px;padding:10px 16px;box-shadow:0 3px 0 #542c37}
+#pageControls button:disabled{opacity:.35;cursor:not-allowed}
+#pageReadout{min-width:58px;text-align:center}
+.gift{filter:drop-shadow(0 8px 6px #5c3a2b35)}
+.card{background-color:#fffdf6;background-image:repeating-linear-gradient(transparent 0 31px,#7fa8c933 31px 32px),radial-gradient(ellipse at 15% 10%,#fff 0%,transparent 65%);}
+.sticky{border:1px solid #e0ce8b;}
+@media(max-width:600px){.album-page{min-height:calc(100vh - 90px);padding:58px 16px 90px}#pageControls{bottom:10px;gap:9px;padding:8px 10px}#pageControls button{padding:9px 12px}}
+
+@media(max-width:480px){
+ section{padding:45px 15px}
+ .sticky{width:145px;min-height:150px;font-size:1.15rem}
+ .card{padding:25px 18px}
+ .photos{gap:15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="love.mp3" loop></audio>
+<button id="musicBtn" aria-label="music">♪</button>
+
+<section id="enter">
+ <div class="big">💌</div>
+ <h1>hi baby 🎀</h1>
+ <h2>i made you something...</h2>
+ <button class="btn" onclick="enterSite()">open it 🤍</button>
+ <p>(turn your sound on 🔊)</p>
+</section>
+
+<canvas id="fw"></canvas>
+
+<section class="album-page">
+ <div class="page-number">01 · CHRISTMAS</div>
+ <h1>merry christmas!!</h1>
+ <h2>i got you a lil something hehe</h2>
+
+ <div class="gift-area">
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your gift">
+   <div class="gift-lid">
+    <div class="gift-bow"></div>
+   </div>
+   <div class="gift-base"></div>
+  </div>
+  <p class="gift-hint" id="giftHint">tap the gift to open it 🎁</p>
+ </div>
+
+ <div class="card" id="xmasCard" hidden>
+  <p>Merry Christmas baby!! 🎄❤️</p>
+  <p>okay so. this is our first christmas being <b>officially</b> together... but technically it's our second christmas hehe. last year we were just... us but not "us" yet, and i remember thinking about you the whole day anyway. and now look at us. you're literally my girlfriend. i still don't get over it sometimes.</p>
+  <p>i hope you had a good good christmas my love. i hope you ate so much food, got to sleep in, and that everyone around you was nice to you cus you deserve that. i hope at some point in the day you smiled for no reason and that it was cus of me hehe.</p>
+  <p>and i know i didn't greet you a proper christmas last time. i'm sorry if it felt like i was being dry or like i forgot. i promise i didn't, not for a second. i was planning to do it here the whole time.......!! i wanted it to be more than just a text, so i made this. it's not much, and it's not me being there with you (i wish), but i made every bit of it thinking about you.</p>
+  <p>i know being ldr on holidays sucks. it rlly does. i wanted to be the one giving you a gift in person, watching you open it, being annoying next to you under the blanket. but one day. one day we'll have a christmas where i'm right there and i'll get to say merry christmas to your actual face and not to my phone screen. i'm holding onto that.</p>
+  <p>until then, you're my favorite gift. this year, last year, every year after. merry christmas baby. iloveyouuu!!!! 🎁💖</p>
+  <p class="sign">— me 🤍</p>
+ </div>
+</section>
+
+<section id="newyear" class="album-page">
+ <div class="page-number">02 · NEW YEAR</div>
+ <h1>happy new year!!</h1>
+ <h2 id="nyTitle">lights out in...</h2>
+
+ <div class="f1" id="f1">
+  <span></span><span></span><span></span><span></span><span></span>
+ </div>
+
+ <div class="time" id="count"></div>
+ <p id="lock">🔒 opens at midnight, jan 1</p>
+
+ <button class="btn" id="go" hidden>hold me 🏁</button>
+ <p id="fwHint" hidden>tap anywhere for more fireworks ✨</p>
+
+ <div class="card" id="nyCard" hidden>
+  <p>HAPPY NEW YEARSSSSS BABYYYY!!! 🎆🎉</p>
+  <p>I HOPE YOU'RE HAVING A GOOD GOOD TIME RIGHT NOW!! i hope you're full, i hope it's loud, i hope you're laughing at something dumb, and i hope you look at your phone at some point and see this and smile.</p>
+  <p>i wish i could be there to spend it with you. like actually there. counting down with you, being the first one to hug you when it hits 12, being the first "happy new year" you hear instead of a notification. i've been thinking about that a lot lately.</p>
+  <p>and honestly? i think if i was with you i wouldn't hate holidays that much. i never rlly cared about new years before, it just felt like another day where everyone pretends to be happy. but then you came and now i actually want to celebrate stuff, cus i finally have something to celebrate. you did that. you changed how i see things and you don't even know it.</p>
+  <p>i rlly, rlly wish i could be with you right now. the distance is the worst part of all of this and i'm not gonna pretend it isn't. but if there's anyone worth waiting for,  it's you. a thousand times over, it's you.</p>
+<p> happy new year baby, i love you so so so osososososoooooooooo MUCHHH!!!!!!!!!!!!!</p>
+  <p class="sign">— your girlfriend heh</p>
+ </div>
+</section>
+
+<section class="album-page">
+ <div class="page-number">03 · SEVEN MONTHS</div>
+ <h1>7 months!!!</h1>
+ <h2>we've been "us" for exactly...</h2>
+
+ <div class="time" id="since"></div>
+ <p>since june 1, 11:13pm 🫶</p>
+
+ <p id="cakeHint">🔒 your cake lights up at midnight, jan 1</p>
+
+ <div class="cake" id="cake" hidden>
+  <div class="candles">
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+   <button aria-label="blow out candle"></button>
+  </div>
+  <div class="top"></div>
+  <div class="base"></div>
+ </div>
+
+ <div class="card" id="annivCard" hidden>
+<p>HAPPY NEW YEAR AND HAPPY 7 MONTHS, BABY!!! WOAHWOAHWOAH!!!</p>
+
+<p>Isn't that something? Heh. A whole new year, and somehow, one of the first things I get to celebrate is another month with you. Seven months, BUBBEHHH. SEVEN. I still find it a little crazy that I get to say that. Out of all the things that have happened this year, getting to know you, loving you, and having you in my life has been one of the things I am most grateful for.</p>
+
+<p>Seven months of getting to know you, learning the little things about you, sharing random thoughts, making silly jokes, and having conversations that I never really want to end. Seven months of having you as someone I get to tell about my day, someone I look forward to hearing from, and someone who somehow finds their way into even the most ordinary parts of my life. I wouldn't trade any of it for anything.</p>
+
+<p>And goodness, there are so many things I adore about you. Your pretty eyes, your smile, your laugh, your face, and all the little things that make you you. I love the way you care, the way you express yourself, and even the little habits you probably don't realize I notice. I wish you could see yourself through my eyes sometimes, not just because I find you beautiful, but because there's so much about you that deserves to be appreciated. I hope you never feel like I am just saying these things to make you feel better. I mean every single one of them.</p>
+
+<p>You've become such an important part of my life, baby. You brought so much light into days that used to feel a little too quiet, and you've given me so many little things to look forward to. I love having someone like you to share my thoughts with, someone whose presence can make an ordinary day feel a little more special. And I hope I make you feel even a fraction of the happiness you've brought into mine.</p>
+
+<p>Of course, I wish we weren't so far apart. I wish I could be there for the little things, not just through messages or a screen. I want to experience the ordinary days with you, too. The random errands, the quiet mornings, the silly disagreements over the smallest things, and all those moments that might not seem special to anyone else but would mean so much to me because they're with you. I want the day when I can finally be beside you without having to think about the distance between us.</p>
+
+<p>I still look forward to all those little plans we've talked about, too. Getting a puppy, and eventually having a budgie around. I can already imagine you being completely attached to them. Heh. They're such small things, but they're the kind of things I want to look forward to with you. I want to build memories with you, not just the big and exciting ones, but the simple ones we'll probably end up remembering the most.</p>
+
+<p>I also want you to know that I don't expect us to have everything figured out. We've had our difficult moments, and there are times when we don't understand each other as well as we should. I know there are things I still need to work on, especially when it comes to communicating how I feel instead of keeping things to myself. I don't want you to feel like you have to guess what's going on with me, or that you have to keep asking for the communication you deserve. I want to do better, not just promise that I will. And I hope we continue making room for each other to speak honestly, even when something is difficult to say.</p>
+
+<p>I want you to feel loved, heard, appreciated, and safe being yourself with me. I don't want you to feel like you have to be perfect or worry about every little thing you do. You're allowed to have difficult days, to overthink sometimes, and to not always know how to put your feelings into words. I want to understand you through those moments, too. And I hope you know that you can always be honest with me. I would rather we talk through things together than let either of us sit with things alone.</p>
+
+<p>I'm so, so in love with you, Bubby. More than I probably know how to explain properly. You're in the songs I listen to, the little things that remind me of you, and the random thoughts I have throughout my day. Sometimes I'll come across something and immediately wish I could show it to you. Sometimes I catch myself imagining what something would be like if you were there. It's funny how naturally you've become part of so many of my thoughts.</p>
+
+<p>Thank you for these seven months, baby. Thank you for the patience you've shown me, for the love you've given me, for making me laugh, and for letting me get to know the person you are. Thank you for the times you've reassured me, for being honest with me, and for reminding me that relationships aren't just about loving each other but also about understanding each other. I appreciate you more than I probably manage to say.</p>
+
+<p>Here's to eight months, twelve months, and hopefully so many more after that. Here's to another year of learning about each other, growing together, making mistakes, making memories, and finding our way through whatever comes our way. I don't expect every day to be easy, but I do hope we keep putting in the effort to make this something we can both be happy in.</p>
+
+<p>Happy New Year, my love. Happy seven months to us. I hope this year is kind to you, brings you happiness, and gives you more reasons to smile. I hope we get a little closer to all those things we've been looking forward to, especially the day when the distance is no longer something we have to work around.</p>
+
+<p>And if there's one thing I know I want to bring with me into this new year, it's the love I have for you. I still want to learn more about you, see more of you, and experience more of life with you. I'm really glad it's you, Jaylah. I'm glad I get to love you, and I'm glad we're here, seven months later.</p>
+
+<p class="sign">— yours, through seven months and all the little moments still waiting for us. 🩵</p>
+ </div>
+
+ <div class="photos">
+  <figure class="pol">
+   <img src="us1.jpg" alt="us" onerror="this.parentNode.remove()">
+   <figcaption>us 🤍</figcaption>
+  </figure>
+  <figure class="pol">
+   <img src="us2.jpg" alt="us" onerror="this.parentNode.remove()">
+   <figcaption>my favorite</figcaption>
+  </figure>
+  <figure class="pol">
+   <img src="us3.jpg" alt="us" onerror="this.parentNode.remove()">
+   <figcaption>more soon</figcaption>
+  </figure>
+ </div>
+
+ <h2>things i love about you</h2>
+ <p>(you can move them around)</p>
+
+ <div class="notes">
+  <div class="sticky">the way you smile... it makes everything feel a little brighter. you're so cute without even trying 🤍</div>
+  <div class="sticky">your eyes. i could get lost looking at them, especially when you're excited about something.</div>
+  <div class="sticky">your pretty face. every time i see you, i still get that little "wow, that's my girl" feeling.</div>
+  <div class="sticky">how understanding you are, even when i'm struggling to explain what's going on in my head.</div>
+  <div class="sticky">how caring you are with me. you make me feel looked after in the smallest, sweetest ways.</div>
+  <div class="sticky">your laugh. you laugh really cute.</div>
+  <div class="sticky">how you listen to my random stories, even when they make absolutely no sense.</div>
+  <div class="sticky">the way you get excited about the things you love. i love seeing you be you.</div>
+  <div class="sticky">how patient you can be with me. it means more than i always know how to say.</div>
+  <div class="sticky">the little things you remember. they make me feel seen and important to you.</div>
+  <div class="sticky">how you make ordinary days feel special just by being part of them.</div>
+  <div class="sticky">your silly side, your serious side, your sleepy side... all of them are my favorites.</div>
+  <div class="sticky">how you try to understand me instead of giving up when things get confusing.</div>
+  <div class="sticky">the comfort of hearing your voice, even if we're both doing our own thing.</div>
+  <div class="sticky">your kindness. the way you care says so much about the person you are.</div>
+  <div class="sticky">because it's you. not one perfect thing, just all the little things that make you, you. 💗</div>
+ </div>
+</section>
+
+<footer>
+ merry christmas, happy new year, happy 7 months<br>
+ i love you forever.
+</footer>
+
+<div class="woof" id="woof" hidden></div>
+<button class="puppy" id="puppy" aria-label="pet the puppy">🐶</button>
+
+<nav id="pageControls" aria-label="Scrapbook page controls">
+ <button id="prevPage" type="button">← Back</button>
+ <span id="pageReadout">1 / 3</span>
+ <button id="nextPage" type="button">Next →</button>
+</nav>
+
+<script>
+const TEST_MODE=false;
+
+const NEW_YEAR=new Date("2027-01-01T00:00:00");
+const START=new Date("2026-06-01T23:13:00");
+
+const $=id=>document.getElementById(id);
+
+/* MUSIC */
+
+const song=$("song");
+const musicBtn=$("musicBtn");
+
+song.onplay=()=>musicBtn.textContent="♫";
+song.onpause=()=>musicBtn.textContent="♪";
+
+musicBtn.onclick=()=>{
+ if(song.paused){
+  song.play().catch(()=>{});
+ }else{
+  song.pause();
+ }
+};
+
+function enterSite(){
+ $("enter").classList.add("gone");
+ song.volume=.6;
+ song.play().catch(()=>{});
+}
+
+/* GIFT BOX */
+
+const gift=$("gift");
+let giftOpened=false;
+
+function openGift(){
+ if(giftOpened)return;
+
+ giftOpened=true;
+ gift.classList.add("open");
+ $("giftHint").textContent="surprise!! open your letter below 💌";
+
+ setTimeout(()=>{
+  $("xmasCard").hidden=false;
+ },650);
+}
+
+gift.addEventListener("click",openGift);
+
+gift.addEventListener("keydown",e=>{
+ if(e.key==="Enter"||e.key===" "){
+  e.preventDefault();
+  openGift();
+ }
+});
+
+/* NEW YEAR BUTTON */
+
+const lights=[...$("f1").children];
+const go=$("go");
+
+let timer;
+let lit=0;
+let done=false;
+let holding=false;
+
+function light(n){
+ lights.forEach((lamp,i)=>{
+  lamp.classList.toggle("on",i<n);
+ });
+}
+
+function hold(){
+ if(done||holding)return;
+
+ holding=true;
+ lit=0;
+ go.textContent="keep holding...";
+
+ timer=setInterval(()=>{
+  lit++;
+  light(lit);
+
+  if(lit>=5){
+   clearInterval(timer);
+   go.textContent="let go!!";
+  }
+ },600);
+}
+
+function release(){
+ if(done||!holding)return;
+
+ holding=false;
+ clearInterval(timer);
+
+ if(lit<5){
+  light(0);
+  go.textContent="jump start!! try again 🙈";
+  return;
+ }
+
+ done=true;
+ go.hidden=true;
+ $("fwHint").hidden=false;
+ $("nyCard").hidden=false;
+ $("nyTitle").textContent="lights out and away we go!! 🏁";
+
+ for(let i=0;i<7;i++){
+  setTimeout(()=>launch(),i*350);
+ }
+}
+
+go.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ hold();
+});
+
+go.addEventListener("pointerup",release);
+go.addEventListener("pointercancel",release);
+go.addEventListener("pointerleave",release);
+
+go.addEventListener("keydown",e=>{
+ if((e.key===" "||e.key==="Enter")&&!e.repeat){
+  e.preventDefault();
+  hold();
+ }
+});
+
+go.addEventListener("keyup",e=>{
+ if(e.key===" "||e.key==="Enter"){
+  release();
+ }
+});
+
+go.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* FIREWORKS */
+
+const canvas=$("fw");
+const ctx=canvas.getContext("2d");
+
+let rockets=[];
+let particles=[];
+
+function resizeCanvas(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+
+resizeCanvas();
+addEventListener("resize",resizeCanvas);
+
+function launch(px,py){
+ const X=px??canvas.width*(.15+Math.random()*.7);
+
+ rockets.push({
+  x:X,
+  y:canvas.height,
+  target:py??canvas.height*(.12+Math.random()*.35),
+  hue:Math.random()*360
+ });
+}
+
+function explode(rocket){
+ for(let i=0;i<90;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*6;
+
+  particles.push({
+   x:rocket.x,
+   y:rocket.y,
+   hue:rocket.hue,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1
+  });
+ }
+}
+
+function drawFireworks(){
+ ctx.globalCompositeOperation="destination-out";
+ ctx.fillStyle="rgba(0,0,0,.22)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.globalCompositeOperation="source-over";
+
+ rockets=rockets.filter(r=>{
+  r.y-=11;
+
+  if(r.y<=r.target){
+   explode(r);
+   return false;
+  }
+
+  ctx.fillStyle=`hsl(${r.hue},95%,65%)`;
+  ctx.beginPath();
+  ctx.arc(r.x,r.y,3,0,Math.PI*2);
+  ctx.fill();
+
+  return true;
+ });
+
+ particles=particles.filter(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vx*=.965;
+  p.vy=p.vy*.965+.07;
+  p.life-=.013;
+
+  if(p.life<=0)return false;
+
+  ctx.fillStyle=`hsla(${p.hue},95%,62%,${p.life})`;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+
+  return true;
+ });
+
+ requestAnimationFrame(drawFireworks);
+}
+
+drawFireworks();
+
+addEventListener("click",e=>{
+ if(done&&!e.target.closest("button,.card")){
+  launch(e.clientX,e.clientY);
+ }
+});
+
+/* CAKE */
+
+let blown=0;
+
+document.querySelectorAll(".candles button").forEach(candle=>{
+ candle.onclick=()=>{
+  if(candle.classList.contains("out"))return;
+
+  candle.classList.add("out");
+  blown++;
+
+  $("cakeHint").textContent=
+   blown<7
+   ?`${7-blown} more.. make a wish`
+   :"happy 7 months baby 🥹";
+
+  if(blown===7){
+   $("annivCard").hidden=false;
+  }
+ };
+});
+
+/* TIME COUNTER */
+
+function formatTime(ms){
+ const seconds=Math.max(0,Math.floor(ms/1000));
+
+ const days=Math.floor(seconds/86400);
+ const hours=Math.floor(seconds/3600)%24;
+ const minutes=Math.floor(seconds/60)%60;
+ const secs=seconds%60;
+
+ return `${days}d ${hours}h ${minutes}m ${secs}s`;
+}
+
+let unlocked=false;
+
+function tick(){
+ const now=new Date();
+
+ $("since").textContent=formatTime(now-START);
+
+ if(unlocked)return;
+
+ const remaining=NEW_YEAR-now;
+
+ if(TEST_MODE||remaining<=0){
+  unlocked=true;
+
+  $("count").hidden=true;
+  $("lock").hidden=true;
+  go.hidden=false;
+
+  $("cake").hidden=false;
+  $("nyTitle").textContent="hold the button, let go when all 5 are red";
+  $("cakeHint").textContent="tap each candle to blow it out 🎂";
+
+ }else{
+  $("count").textContent=formatTime(remaining);
+ }
+}
+
+tick();
+setInterval(tick,1000);
+
+/* PUPPY */
+
+const messages=[
+ "woof!! 🐾 (he says hi)",
+ "more pets pls",
+ "he likes you",
+ "ok now he loves you",
+ "woof = i love you (from me)"
+];
+
+let petCount=0;
+let woofTimer;
+
+$("puppy").onclick=()=>{
+ const bubble=$("woof");
+
+ bubble.textContent=messages[petCount%messages.length];
+ petCount++;
+
+ bubble.hidden=false;
+
+ clearTimeout(woofTimer);
+
+ woofTimer=setTimeout(()=>{
+  bubble.hidden=true;
+ },2000);
+};
+
+/* DRAGGABLE STICKY NOTES */
+
+let topLayer=10;
+
+document.querySelectorAll(".sticky").forEach(note=>{
+ let startX=0;
+ let startY=0;
+ let moveX=0;
+ let moveY=0;
+ let dragging=false;
+
+ note.addEventListener("pointerdown",e=>{
+  dragging=true;
+
+  startX=e.clientX-moveX;
+  startY=e.clientY-moveY;
+
+  note.setPointerCapture(e.pointerId);
+  note.style.zIndex=++topLayer;
+  note.style.cursor="grabbing";
+ });
+
+ note.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+
+  moveX=e.clientX-startX;
+  moveY=e.clientY-startY;
+
+  note.style.translate=`${moveX}px ${moveY}px`;
+ });
+
+ function stopDragging(){
+  dragging=false;
+  note.style.cursor="grab";
+ }
+
+ note.addEventListener("pointerup",stopDragging);
+ note.addEventListener("pointercancel",stopDragging);
+});
+
+/* SCRAPBOOK PAGE TURNING */
+const albumPages=[...document.querySelectorAll('.album-page')];
+let currentPage=0;
+const controls=document.getElementById('pageControls');
+const prevPage=document.getElementById('prevPage');
+const nextPage=document.getElementById('nextPage');
+const pageReadout=document.getElementById('pageReadout');
+function updatePageControls(){
+ pageReadout.textContent=`${currentPage+1} / ${albumPages.length}`;
+ prevPage.disabled=currentPage===0;
+ nextPage.disabled=currentPage===albumPages.length-1;
+}
+function paperSound(){
+ // Creates a tiny paper-rustle sound, so no extra audio file is needed.
+ try{
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  const audio=new AudioContext();
+  const length=Math.floor(audio.sampleRate*.22);
+  const buffer=audio.createBuffer(1,length,audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+   const fade=1-i/length;
+   data[i]=(Math.random()*2-1)*fade*.22;
+  }
+  const source=audio.createBufferSource();
+  const filter=audio.createBiquadFilter();
+  const gain=audio.createGain();
+  filter.type='lowpass';filter.frequency.value=1800;
+  gain.gain.value=.18;
+  source.buffer=buffer;source.connect(filter);filter.connect(gain);gain.connect(audio.destination);
+  source.start();source.stop(audio.currentTime+.22);
+  source.onended=()=>audio.close();
+ }catch(error){/* page turning still works if audio is unavailable */}
+}
+function showPage(nextIndex){
+ if(nextIndex<0||nextIndex>=albumPages.length||nextIndex===currentPage)return;
+ const oldPage=albumPages[currentPage];
+ const direction=nextIndex>currentPage?'next':'prev';
+ oldPage.classList.add(direction==='next'?'turn-next':'turn-prev');
+ paperSound();
+ setTimeout(()=>{
+  oldPage.classList.remove('active','turn-next','turn-prev');
+  currentPage=nextIndex;
+  albumPages[currentPage].classList.add('active');
+  updatePageControls();
+  window.scrollTo({top:0,behavior:'smooth'});
+ },420);
+}
+prevPage.addEventListener('click',()=>showPage(currentPage-1));
+nextPage.addEventListener('click',()=>showPage(currentPage+1));
+if(albumPages.length){albumPages[0].classList.add('active');controls.style.display='flex';updatePageControls();}
+
+</script>
+
+</body>
+</html>
